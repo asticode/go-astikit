@@ -11,6 +11,8 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+
+	"github.com/gin-gonic/gin"
 )
 
 // Translator represents an object capable of translating stuff
@@ -157,6 +159,18 @@ func (t *Translator) HTTPMiddleware(h http.Handler) http.Handler {
 		// Next handler
 		h.ServeHTTP(rw, r)
 	})
+}
+
+// GinMiddleware is the Translator middleware for Gin framework
+func (t *Translator) GinMiddleware(c *gin.Context) {
+	// Store language in context
+	if l := c.GetHeader("Accept-Language"); l != "" {
+		*c.Request = *c.Request.WithContext(
+			contextWithTranslatorLanguage(c.Request.Context(), t.parseAcceptLanguage(l)),
+		)
+	}
+
+	c.Next()
 }
 
 func (t *Translator) parseAcceptLanguage(h string) string {
