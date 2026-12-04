@@ -19,7 +19,7 @@ func TestEvent(t *testing.T) {
 		ons[eventName1] = append(ons[eventName1], payload)
 		return true
 	})
-	id := m.On(eventName3, func(payload any) (delete bool) {
+	del := m.On(eventName3, func(payload any) (delete bool) {
 		ons[eventName3] = append(ons[eventName3], payload)
 		return false
 	})
@@ -30,8 +30,7 @@ func TestEvent(t *testing.T) {
 	m.Emit(eventName2, 2)
 	m.Emit(eventName3, 1)
 	m.Emit(eventName3, 2)
-
-	m.Off(id)
+	del()
 	m.Emit(eventName3, 3)
 
 	if e, g := map[astikit.EventName][]any{
