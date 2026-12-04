@@ -95,8 +95,8 @@ func (w *Worker) Logger() SeverityLogger {
 	return w.l
 }
 
-// TaskFunc represents a function that can create a new task
-type TaskFunc func() *Task
+// TaskCreator represents a function that can create a new task
+type TaskCreator func() *Task
 
 // Task represents a task
 type Task struct {
